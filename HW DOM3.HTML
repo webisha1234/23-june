@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+     <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.slider-container {
+    text-align: center;
+}
+
+img {
+    width: 600px;
+    height: 350px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.buttons {
+    margin-top: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+     </style>
+</head>
+<body>
+
+<div class="slider-container">
+    <h1>Image Slider</h1>
+
+    <img id="slider" src="https://picsum.photos/id/1015/600/350" alt="Slider Image">
+
+    <div class="buttons">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+    </div>
+</div>
+
+<script>
+    const images = [
+    "https://picsum.photos/id/1015/600/350",
+    "https://picsum.photos/id/1025/600/350",
+    "https://picsum.photos/id/1035/600/350",
+    "https://picsum.photos/id/1045/600/350"
+];
+
+let currentIndex = 0;
+
+const slider = document.getElementById("slider");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+nextBtn.addEventListener("click", () => {
+    currentIndex++;
+
+    if (currentIndex >= images.length) {
+        currentIndex = 0;
+    }
+
+    slider.src = images[currentIndex];
+});
+
+prevBtn.addEventListener("click", () => {
+    currentIndex--;
+
+    if (currentIndex < 0) {
+        currentIndex = images.length - 1;
+    }
+
+    slider.src = images[currentIndex];
+});
+</script>
+</body>
+</html>
